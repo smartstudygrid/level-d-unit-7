@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocabulary Workshop - Level D Unit 7</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>const R=(a)=>Object.fromEntries([50,100,200,300,400,500,600,700,800,900,950].map((k,i)=>[k,a[i]]));
+tailwind.config={darkMode:'class',theme:{extend:{colors:{indigo:R('#f3f6fb #e4ebf6 #c6d4ec #9bb2da #6c8bc4 #43649f #24467f #1b3766 #152b50 #0f2040 #09152b'.split(' ')),purple:R('#fdf8ec #f9eecb #f1db96 #e8c35c #d9a72f #bd8b1c #956a12 #785410 #5f430f #46310c #2b1e07'.split(' '))}}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style type="text/tailwindcss">
+  body{font-family:'Inter',sans-serif;padding-bottom:env(safe-area-inset-bottom,0)}
+  h1,h2,h3,.hd{font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:.01em}
+  .card{@apply bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg p-5}
+  .btn{@apply px-4 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white hover:bg-indigo-700 active:scale-95 transition}
+  .btn2{@apply px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700}
+  .chip{@apply px-2 py-0.5 rounded-lg text-[11px] font-bold border}
+  .opt{@apply w-full text-left p-3 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-semibold text-sm hover:border-indigo-400 transition}
+  .tab{@apply px-3 py-1.5 rounded-xl text-xs font-bold text-indigo-200 whitespace-nowrap hover:bg-indigo-800/60}
+  .tab.on{@apply bg-indigo-600 text-white}
+  .hl{@apply text-indigo-600 dark:text-indigo-300 font-extrabold underline decoration-amber-400}
+  body{background-color:#faf6ec}
+  html.dark body{background-color:#09152b}
+  .btn{@apply border-b-4 border-indigo-900 active:border-b-0}
+  .opt{@apply border-b-4 active:border-b-2}
+  header{border-bottom:4px solid #d9a72f}
+  .tile{@apply h-20 rounded-2xl border-b-4 text-xs sm:text-sm font-bold p-2 bg-white dark:bg-slate-800 border-indigo-300 transition}
+  .fall{position:fixed;top:-12px;width:9px;height:14px;z-index:60;animation:fall 1.8s ease-in forwards}
+  @keyframes fall{to{transform:translateY(105vh) rotate(600deg)}}
+  @media (prefers-reduced-motion:reduce){.fall{display:none}}
+</style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen">
+
+<header class="bg-indigo-900 dark:bg-slate-900 text-white sticky top-0 z-40 shadow-md" style="padding-top:env(safe-area-inset-top,0)">
+  <div class="max-w-5xl mx-auto px-4 py-2.5">
+    <div class="flex items-center justify-between">
+      <div>
+        <div class="flex gap-1.5 text-[10px] font-bold uppercase tracking-wider"><span class="bg-indigo-950 px-2 py-0.5 rounded-md text-indigo-200">Level D</span><span class="bg-emerald-950 px-2 py-0.5 rounded-md text-emerald-300" id="unit-badge">Unit 7</span></div>
+        <h1 class="text-lg font-extrabold">Vocabulary Workshop Hub</h1>
+      </div>
+      <div class="flex items-center gap-3 text-xs font-bold">
+        <span class="text-amber-300"><i class="fa-solid fa-star"></i> <b id="h-star">0</b></span>
+        <span class="text-emerald-300"><i class="fa-solid fa-trophy"></i> <b id="h-mast">0%</b></span>
+        <button onclick="toggleDark()" class="w-8 h-8 rounded-xl bg-indigo-800 dark:bg-slate-800 text-amber-300"><i class="fa-solid fa-circle-half-stroke"></i></button>
+      </div>
+    </div>
+    <nav class="flex gap-1 mt-2 overflow-x-auto pb-1" id="nav">
+      <button class="tab on" data-v="dash" onclick="show('dash')"><i class="fa-solid fa-border-all"></i> Dashboard</button>
+      <button class="tab" data-v="flash" onclick="show('flash')"><i class="fa-solid fa-clone"></i> Flashcards</button>
+      <button class="tab" data-v="quiz" onclick="show('quiz')"><i class="fa-solid fa-pen-to-square"></i> Quizzes</button>
+      <button class="tab" data-v="pquiz" onclick="show('pquiz')"><i class="fa-solid fa-list-check"></i> Practice Quiz</button>
+      <button class="tab" data-v="test" onclick="show('test')"><i class="fa-solid fa-file-pen"></i> Unit Test</button>
+      <button class="tab" data-v="play" onclick="show('play')"><i class="fa-solid fa-gamepad"></i> Games</button>
+      <button class="tab" data-v="scr" onclick="show('scr')"><i class="fa-solid fa-font"></i> Unscramble</button>
+      <button class="tab" data-v="prog" onclick="show('prog')"><i class="fa-solid fa-chart-line"></i> Progress</button>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-4 py-6">
+
+  <!-- DASHBOARD -->
+  <section id="v-dash" class="space-y-4">
+    <div class="rounded-3xl p-6 text-white bg-gradient-to-r from-indigo-700 to-purple-800 shadow-xl">
+      <h2 class="text-3xl font-extrabold">Unit 7 Vocabulary Hub</h2>
+      <p class="text-indigo-100 text-sm mt-1">Definitions, examples, synonyms and antonyms for all 20 words, with pronunciation.</p>
+    </div>
+    <div class="card flex flex-col md:flex-row gap-3 !p-3">
+      <input id="search" oninput="renderDash()" placeholder="Search word or definition..." class="flex-1 px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+      <div class="flex gap-2 flex-wrap">
+        <button class="btn" data-f="all" onclick="setF('all')">All</button>
+        <button class="btn2" data-f="star" onclick="setF('star')">Starred</button>
+        <button class="btn2" data-f="mast" onclick="setF('mast')">Mastered</button>
+      </div>
+    </div>
+    <div id="grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </section>
+
+  <!-- FLASHCARDS -->
+  <section id="v-flash" class="hidden max-w-2xl mx-auto space-y-4">
+    <div class="card !p-3 flex items-center justify-between flex-wrap gap-2">
+      <span id="fc-count" class="text-xs font-bold"></span>
+      <div class="flex gap-2">
+        <button class="btn2" onclick="fcShuffle()"><i class="fa-solid fa-shuffle"></i></button>
+        <button class="btn2" id="fc-mast" onclick="fcMast()"></button>
+        <button class="btn2" id="fc-star" onclick="fcStar()"><i class="fa-solid fa-star"></i></button>
+      </div>
+    </div>
+    <div onclick="fcFlip()" class="card min-h-[380px] cursor-pointer flex flex-col justify-between border-t-8 !border-t-indigo-500">
+      <div id="fc-front" class="my-auto text-center space-y-3"></div>
+      <div id="fc-back" class="hidden my-auto space-y-3 text-sm"></div>
+      <p class="text-center text-[11px] font-bold text-slate-400"><i class="fa-solid fa-rotate"></i> Tap card to flip</p>
+    </div>
+    <div class="flex justify-between"><button class="btn2" onclick="fcMove(-1)"><i class="fa-solid fa-arrow-left"></i> Previous</button><button class="btn" onclick="fcMove(1)">Next <i class="fa-solid fa-arrow-right"></i></button></div>
+  </section>
+
+  <!-- QUIZZES -->
+  <section id="v-quiz" class="hidden max-w-2xl mx-auto space-y-4">
+    <div id="q-setup" class="card text-center space-y-4">
+      <h2 class="text-2xl font-extrabold">Choose an Assessment</h2>
+      <p class="text-sm text-slate-500">10 randomized questions with instant feedback.</p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <button class="btn !py-3 !px-6" onclick="startQuiz('def')"><i class="fa-solid fa-pen-ruler"></i> Definition Quiz</button>
+        <button class="btn !py-3 !px-6 !bg-purple-600" onclick="startQuiz('ccq')"><i class="fa-solid fa-lightbulb"></i> CCQ Concept Quiz</button>
+      </div>
+      <p class="text-xs text-slate-400">CCQs: short concept-checking questions that avoid the target word.</p>
+    </div>
+    <div id="q-run" class="hidden space-y-3">
+      <div class="card !p-3 flex justify-between text-xs font-extrabold"><span id="q-prog"></span><span id="q-streak" class="text-amber-600"></span><span id="q-score" class="text-emerald-600"></span></div>
+      <div class="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full"><div id="q-bar" class="bg-indigo-600 h-2 rounded-full transition-all" style="width:0"></div></div>
+      <div class="card space-y-3">
+        <span id="q-type" class="chip bg-indigo-50 text-indigo-600 border-indigo-200"></span>
+        <div id="q-prompt" class="text-base font-bold leading-snug"></div>
+        <div id="q-opts" class="grid sm:grid-cols-2 gap-2.5"></div>
+        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center">
+          <span id="q-fb" class="text-xs font-bold"></span>
+          <button id="q-next" class="btn opacity-40" disabled onclick="nextQ()">Next</button>
+        </div>
+      </div>
+    </div>
+    <div id="q-end" class="hidden card text-center space-y-4">
+      <i class="fa-solid fa-trophy text-4xl text-amber-500"></i>
+      <h2 class="text-2xl font-extrabold">Assessment Complete</h2>
+      <div id="q-pct" class="text-5xl font-extrabold text-indigo-600 hd"></div>
+      <p id="q-sum" class="text-sm text-slate-500"></p>
+      <div class="flex gap-2 justify-center"><button class="btn" onclick="startQuiz(Q.mode)">Retake</button><button class="btn2" onclick="resetQuiz()">Back</button></div>
+    </div>
+  </section>
+
+  <!-- PRACTICE QUIZ (Multi-section Understanding & Story/Essay Quiz) -->
+  <section id="v-pquiz" class="hidden max-w-3xl mx-auto space-y-4">
+    <div id="pq-setup" class="card text-center space-y-4">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-purple-100 dark:bg-purple-950/60 text-purple-600 dark:text-purple-300 flex items-center justify-center text-2xl"><i class="fa-solid fa-list-check"></i></div>
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-purple-600 dark:text-purple-400">Level D &middot; Unit 7</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Understanding &amp; Writing Practice Quiz</h2>
+        <p class="text-sm text-slate-500 mt-1 max-w-lg mx-auto">Each attempt picks 10 words from Unit 7 and tests them across 6 sections without locking your study tools.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-2 text-left max-w-lg mx-auto text-xs bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl">
+        <div><b class="text-indigo-600">1.</b> Multiple Choice (3 questions)</div>
+        <div><b class="text-indigo-600">2.</b> Matching Definitions (4 words)</div>
+        <div><b class="text-indigo-600">3.</b> Choose Synonyms (3 questions)</div>
+        <div><b class="text-indigo-600">4.</b> Choose Antonyms (3 questions)</div>
+        <div><b class="text-indigo-600">5.</b> Replace the Word (3 questions)</div>
+        <div><b class="text-indigo-600">6.</b> Story / Essay (any 5 of the 10 words)</div>
+      </div>
+      <button class="btn !py-3 !px-8 !bg-purple-600 hover:!bg-purple-700" onclick="startPQuiz()"><i class="fa-solid fa-play"></i> Generate Practice Quiz</button>
+    </div>
+    <div id="pq-run" class="hidden space-y-4"></div>
+    <div id="pq-res" class="hidden space-y-4"></div>
+  </section>
+
+  <section id="v-play" class="hidden max-w-2xl mx-auto space-y-4">
+    <div class="card space-y-3"><h2 class="text-3xl">Match-Up</h2><p class="text-sm">Pair each word with a synonym in as few moves as you can.</p><button class="btn" onclick="mmStart()">Start new board</button><p id="mm-info" class="text-sm font-bold"></p><div id="mm" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div></div>
+    <div class="card space-y-3"><h2 class="text-3xl">60-Second Blitz</h2><p class="text-sm">Name as many words as you can from their meanings. 3 in a row doubles your points.</p><button class="btn" onclick="bzStart()">Start the clock</button><p id="bz-info" class="text-sm font-bold"></p><p id="bz-q" class="font-bold"></p><div id="bz-o" class="grid grid-cols-2 gap-2"></div></div>
+  </section>
+
+  <!-- UNSCRAMBLE -->
+  <section id="v-scr" class="hidden max-w-2xl mx-auto">
+    <div class="card space-y-4">
+      <h2 class="text-2xl font-extrabold">Word Unscramble</h2>
+      <div class="bg-purple-50 dark:bg-purple-950/40 p-3 rounded-2xl text-center text-sm font-semibold" id="sc-def"></div>
+      <div id="sc-slots" class="flex flex-wrap gap-2 justify-center min-h-[52px] p-2 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700"></div>
+      <div id="sc-bank" class="flex flex-wrap gap-2 justify-center min-h-[52px]"></div>
+      <div class="flex justify-between items-center"><span id="sc-fb" class="text-xs font-bold"></span><div class="flex gap-2"><button class="btn2" onclick="scReset()">Clear</button><button class="btn" onclick="scInit()">Next Word</button></div></div>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section id="v-prog" class="hidden space-y-4">
+    <div class="card space-y-3">
+      <div class="flex justify-between items-center flex-wrap gap-2">
+        <h2 class="text-2xl font-extrabold">Progress Report</h2>
+        <button class="btn" onclick="window.print()"><i class="fa-solid fa-print"></i> Print</button>
+      </div>
+      <div class="grid grid-cols-3 gap-3 text-center">
+        <div class="bg-slate-50 dark:bg-slate-800 rounded-2xl p-3"><div class="text-[10px] font-bold uppercase text-slate-400">Mastery</div><div id="p-m" class="text-2xl font-extrabold text-emerald-600"></div></div>
+        <div class="bg-slate-50 dark:bg-slate-800 rounded-2xl p-3"><div class="text-[10px] font-bold uppercase text-slate-400">Starred</div><div id="p-s" class="text-2xl font-extrabold text-amber-500"></div></div>
+        <div class="bg-slate-50 dark:bg-slate-800 rounded-2xl p-3"><div class="text-[10px] font-bold uppercase text-slate-400">Best Quiz</div><div id="p-q" class="text-sm font-extrabold text-indigo-600"></div></div>
+      </div>
+      <div class="overflow-x-auto"><table class="w-full text-xs text-left"><thead><tr class="bg-slate-100 dark:bg-slate-800"><th class="p-2">#</th><th class="p-2">Word</th><th class="p-2">POS</th><th class="p-2">Status</th><th class="p-2">Starred</th></tr></thead><tbody id="p-body"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- UNIT TEST -->
+  <section id="v-test" class="hidden max-w-3xl mx-auto space-y-4">
+    <div id="t-setup" class="card space-y-4 text-center">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl"><i class="fa-solid fa-file-pen"></i></div>
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-600">Level D &middot; Unit 7</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Vocabulary Unit Test</h2>
+        <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Complete every part, submit, then download your answer sheet as a PDF to upload to Google Classroom.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-3 text-left max-w-md mx-auto">
+        <div><label class="text-xs font-bold uppercase text-slate-500 block mb-1">Student Full Name</label><input id="t-name" placeholder="e.g. Omar Ali" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold"></div>
+        <div><label class="text-xs font-bold uppercase text-slate-500 block mb-1">Class / Section</label><input id="t-class" placeholder="e.g. 9A" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold"></div>
+      </div>
+      <div id="t-note" class="hidden text-xs font-bold text-amber-700 bg-amber-50 border border-amber-300 rounded-xl p-3 max-w-md mx-auto">A test was already in progress in this browser. Revision stays locked until you start again and submit the test.</div>
+      <div id="t-err" class="hidden text-xs font-bold text-rose-500">Please enter your full name and class to begin.</div>
+      <button class="btn !py-3 !px-8" onclick="openConfirmModal('start')"><i class="fa-solid fa-arrow-right"></i> Start Test</button>
+      <div class="text-left max-w-md mx-auto text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-4 space-y-1">
+        <b class="block mb-1" id="t-structh"></b>
+        <div id="t-structb"></div>
+      </div>
+    </div>
+    <div id="t-run" class="hidden space-y-4"></div>
+    <div id="t-res" class="hidden space-y-4"></div>
+  </section>
+</main>
+
+<!-- CUSTOM MODAL (Replaces native alert/confirm) -->
+<div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="card max-w-md w-full space-y-4 shadow-2xl border-2 border-indigo-500/30">
+    <div class="flex items-center gap-3">
+      <div id="modal-icon" class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <h3 id="modal-title" class="text-lg font-extrabold">Confirm Action</h3>
+    </div>
+    <p id="modal-body" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+    <div id="modal-actions" class="flex justify-end gap-2 pt-2"></div>
+  </div>
+</div>
+
+<footer class="text-center text-xs text-slate-500 py-6">Vocabulary Workshop Level D Unit 7 Interactive Companion &middot; Created by Amanullah Khan</footer>
+
+<script>
+const KEY='sadlier_u7_';
+const W=[{"id": 1, "word": "adieu", "pos": "noun", "def": "A farewell; a goodbye.", "ex": "With tears in her eyes, she bid adieu to her classmates.", "syn": ["farewell", "goodbye", "parting"], "ant": ["greeting", "welcome", "hello"], "ccq": ["Is someone leaving?", "Do we say it on arrival?"], "tip": "French: à Dieu, a goodbye"}, {"id": 2, "word": "advent", "pos": "noun", "def": "The arrival or coming of something important.", "ex": "The advent of the smartphone changed how we communicate.", "syn": ["arrival", "coming", "onset"], "ant": ["departure", "exit", "end"], "ccq": ["Is something new beginning?", "Is it usually important?"], "tip": "Ad-vent: a new event arrives"}, {"id": 3, "word": "apex", "pos": "noun", "def": "The highest point; the peak.", "ex": "At the apex of her career, she led the whole company.", "syn": ["peak", "summit", "pinnacle"], "ant": ["bottom", "base", "nadir"], "ccq": ["Can you go any higher?", "Is it the top?"], "tip": "A for Absolute top"}, {"id": 4, "word": "assimilate", "pos": "verb", "def": "To absorb fully; to take in and become part of.", "ex": "New students soon assimilate into school life.", "syn": ["absorb", "incorporate", "integrate"], "ant": ["reject", "exclude", "isolate"], "ccq": ["Does something become part of a whole?", "Does it stay separate?"], "tip": "Make similar"}, {"id": 5, "word": "bogus", "pos": "adjective", "def": "Fake; not genuine.", "ex": "The caller gave a bogus name to the police.", "syn": ["fake", "counterfeit", "phony"], "ant": ["genuine", "authentic", "real"], "ccq": ["Is it real?", "Is someone being tricked?"], "tip": "Bogus is bad news: it's fake"}, {"id": 6, "word": "exorbitant", "pos": "adjective", "def": "Far too high in price or amount.", "ex": "The hotel charged an exorbitant price for water.", "syn": ["excessive", "outrageous", "inordinate"], "ant": ["reasonable", "moderate", "affordable"], "ccq": ["Is the price fair?", "Would you complain?"], "tip": "Ex-orbit: price gone into space"}, {"id": 7, "word": "interim", "pos": "noun / adjective", "def": "The time in between; temporary.", "ex": "An interim manager ran the shop until May.", "syn": ["temporary", "interval", "provisional"], "ant": ["permanent", "lasting", "final"], "ccq": ["Will it last for ever?", "Is something else coming later?"], "tip": "INTERim: in between"}, {"id": 8, "word": "inundate", "pos": "verb", "def": "To flood; to overwhelm with a large amount.", "ex": "Fans will inundate the website when tickets go on sale.", "syn": ["flood", "swamp", "deluge"], "ant": ["drain", "dry", "trickle"], "ccq": ["Is there a lot?", "Is it hard to cope?"], "tip": "In + unda (Latin for wave)"}, {"id": 9, "word": "malign", "pos": "verb", "def": "To say harmful, untrue things about someone.", "ex": "It is unfair to malign a person who cannot reply.", "syn": ["slander", "defame", "vilify"], "ant": ["praise", "commend", "applaud"], "ccq": ["Are the words kind?", "Could they hurt a reputation?"], "tip": "Mal means bad"}, {"id": 10, "word": "meander", "pos": "verb", "def": "To follow a winding course; to wander.", "ex": "We watched the river meander through the valley.", "syn": ["wander", "ramble", "wind"], "ant": ["hurry", "beeline", "rush"], "ccq": ["Is the path straight?", "Is there any rush?"], "tip": "Me and her wander"}, {"id": 11, "word": "metropolis", "pos": "noun", "def": "A very large and important city.", "ex": "Riyadh has grown into a busy metropolis.", "syn": ["city", "megacity", "capital"], "ant": ["village", "hamlet", "countryside"], "ccq": ["Is it small?", "Do many people live there?"], "tip": "Metro serves a big city"}, {"id": 12, "word": "momentous", "pos": "adjective", "def": "Very important; having great consequences.", "ex": "Graduation is a momentous day for any family.", "syn": ["historic", "significant", "weighty"], "ant": ["trivial", "minor", "insignificant"], "ccq": ["Will people remember it?", "Is it a small matter?"], "tip": "A MOMENT to remember"}, {"id": 13, "word": "obstreperous", "pos": "adjective", "def": "Noisy, unruly and hard to control.", "ex": "The obstreperous child refused to leave the shop.", "syn": ["unruly", "rowdy", "boisterous"], "ant": ["obedient", "quiet", "docile"], "ccq": ["Is the person calm?", "Are they hard to manage?"], "tip": "Obstructs with noise"}, {"id": 14, "word": "pensive", "pos": "adjective", "def": "Deeply or sadly thoughtful.", "ex": "He sat by the window in a pensive mood.", "syn": ["thoughtful", "reflective", "contemplative"], "ant": ["carefree", "thoughtless", "frivolous"], "ccq": ["Is the person thinking deeply?", "Are they laughing loudly?"], "tip": "Pen in hand, thinking"}, {"id": 15, "word": "perilous", "pos": "adjective", "def": "Full of danger.", "ex": "The climbers began a perilous descent in the dark.", "syn": ["dangerous", "hazardous", "risky"], "ant": ["safe", "secure", "harmless"], "ccq": ["Could someone get hurt?", "Is it safe?"], "tip": "Peril means danger"}, {"id": 16, "word": "shoddy", "pos": "adjective", "def": "Poorly made; of low quality.", "ex": "The shoddy shelf collapsed within a week.", "syn": ["inferior", "flimsy", "slipshod"], "ant": ["excellent", "superior", "sturdy"], "ccq": ["Was it made with care?", "Will it last?"], "tip": "Shoddy goods are not good"}, {"id": 17, "word": "sprightly", "pos": "adjective", "def": "Lively and full of energy.", "ex": "My sprightly grandfather walks five miles a day.", "syn": ["lively", "spirited", "energetic"], "ant": ["sluggish", "lethargic", "listless"], "ccq": ["Is there lots of energy?", "Is the person tired?"], "tip": "A sprite jumps around"}, {"id": 18, "word": "surly", "pos": "adjective", "def": "Rude and bad-tempered.", "ex": "The surly waiter did not even look at us.", "syn": ["grumpy", "sullen", "gruff"], "ant": ["cheerful", "friendly", "pleasant"], "ccq": ["Is the person polite?", "Do they seem annoyed?"], "tip": "Sour-ly face"}, {"id": 19, "word": "tirade", "pos": "noun", "def": "A long, angry speech.", "ex": "The coach launched into a tirade after the defeat.", "syn": ["rant", "harangue", "diatribe"], "ant": ["compliment", "tribute", "eulogy"], "ccq": ["Is the speaker angry?", "Is it short?"], "tip": "TIRED of the angry talk"}, {"id": 20, "word": "vagrant", "pos": "noun / adjective", "def": "A person with no settled home; wandering.", "ex": "The vagrant moved from town to town looking for food.", "syn": ["wanderer", "drifter", "nomad"], "ant": ["resident", "homeowner", "settler"], "ccq": ["Is there a fixed home?", "Does the person move about?"], "tip": "Vague address"}];
+
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(KEY+k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
+let S={star:load('star',[]),mast:load('mast',[]),best:load('best',null),dark:load('dark',false),f:'all',fc:0};
+
+/* ---------- custom modal ---------- */
+function closeModal(){$('modal-overlay').classList.add('hidden')}
+function showAlert(title,msg){
+  $('modal-title').textContent=title;
+  $('modal-body').textContent=msg;
+  $('modal-icon').className='w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg';
+  $('modal-icon').innerHTML='<i class="fa-solid fa-circle-exclamation"></i>';
+  $('modal-actions').innerHTML='<button class="btn" onclick="closeModal()">OK</button>';
+  $('modal-overlay').classList.remove('hidden');
+}
+function openConfirmModal(action,extra){
+  if(action==='start'){
+    const name=$('t-name').value.trim(),cls=$('t-class').value.trim();
+    if(!name||!cls){$('t-err').classList.remove('hidden');return}
+    $('t-err').classList.add('hidden');
+    $('modal-title').textContent='Start Unit 7 Test?';
+    $('modal-body').textContent='Once you start, all revision sections (word list, flashcards, quizzes, games) are locked until you submit the test.';
+    $('modal-icon').className='w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg';
+    $('modal-icon').innerHTML='<i class="fa-solid fa-lock"></i>';
+    $('modal-actions').innerHTML='<button class="btn2" onclick="closeModal()">Cancel</button><button class="btn" onclick="closeModal();executeStartTest()">Start Now</button>';
+    $('modal-overlay').classList.remove('hidden');
+  }else if(action==='submit'){
+    const un=AUTO-Object.keys(TS.ans).length;
+    if(un===0){executeSubmitTest();return}
+    $('modal-title').textContent='Unanswered Questions';
+    $('modal-body').textContent=`You still have ${un} unanswered auto-marked question${un>1?'s':''}. Are you sure you want to submit your test now?`;
+    $('modal-icon').className='w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg';
+    $('modal-icon').innerHTML='<i class="fa-solid fa-triangle-exclamation"></i>';
+    $('modal-actions').innerHTML='<button class="btn2" onclick="closeModal()">Keep Working</button><button class="btn" onclick="closeModal();executeSubmitTest()">Submit Anyway</button>';
+    $('modal-overlay').classList.remove('hidden');
+  }
+}
+
+/* ---------- audio ---------- */
+let AC;
+function tone(f1,f2,d,type){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.01,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const chime=()=>tone(523,880,.3,'sine'), buzz=()=>tone(160,100,.3,'sawtooth');
+function speak(w){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.85;const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('en')&&/Google|Natural|Samantha|Siri/.test(v.name))||speechSynthesis.getVoices().find(v=>v.lang.startsWith('en'));if(v)u.voice=v;speechSynthesis.speak(u)}
+
+/* ---------- theme / nav ---------- */
+function applyDark(){document.documentElement.classList.toggle('dark',S.dark)}
+function toggleDark(){S.dark=!S.dark;save('dark',S.dark);applyDark()}
+function show(v){
+  if(testLock&&v!=='test')return;
+  ['dash','flash','quiz','pquiz','test','play','scr','prog'].forEach(x=>$('v-'+x).classList.toggle('hidden',x!==v));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));
+  if(v==='dash')renderDash(); if(v==='flash')fcLoad(S.fc); if(v==='scr')scInit(); if(v==='prog')renderProg();
+}
+function stats(){
+  const m=Math.round(S.mast.length/W.length*100);
+  $('h-star').textContent=S.star.length;$('h-mast').textContent=m+'%';
+}
+function persist(){save('star',S.star);save('mast',S.mast);stats()}
+const toggle=(arr,id)=>{const i=arr.indexOf(id);i>=0?arr.splice(i,1):arr.push(id)};
+const hl=w=>w.ex.replace(new RegExp('('+w.word+'\\w*)','gi'),'<span class="hl">$1</span>');
+const chips=(a,c)=>a.map(s=>`<span class="chip ${c}">${s}</span>`).join('');
+const SYN='bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800';
+const ANT='bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-950 dark:text-rose-300 dark:border-rose-800';
+
+/* ---------- dashboard ---------- */
+function setF(f){S.f=f;document.querySelectorAll('[data-f]').forEach(b=>b.className=b.dataset.f===f?'btn':'btn2');renderDash()}
+function renderDash(){
+  const q=$('search').value.toLowerCase().trim();
+  const list=W.filter(w=>(w.word+w.def).toLowerCase().includes(q)&&(S.f==='all'||(S.f==='star'?S.star:S.mast).includes(w.id)));
+  $('grid').innerHTML=list.length?list.map(w=>{
+    const m=S.mast.includes(w.id),s=S.star.includes(w.id);
+    return `<div class="card border-2 ${m?'!border-emerald-400':''} flex flex-col gap-3">
+      <div class="flex justify-between items-center">
+        <div class="flex gap-2 items-center"><span class="chip bg-indigo-600 text-white border-indigo-600 font-mono">#${w.id}</span><span class="chip bg-indigo-50 text-indigo-700 border-indigo-200 uppercase">${w.pos}</span></div>
+        <div class="flex gap-1"><button onclick="tM(${w.id})" class="text-lg ${m?'text-emerald-500':'text-slate-300'}"><i class="fa-solid fa-circle-check"></i></button><button onclick="tS(${w.id})" class="text-lg ${s?'text-amber-400':'text-slate-300'}"><i class="fa-solid fa-star"></i></button></div>
+      </div>
+      <div class="flex items-center gap-2"><h3 class="text-3xl font-extrabold capitalize">${w.word}</h3><button onclick="speak('${w.word}')" class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-600"><i class="fa-solid fa-volume-high text-sm"></i></button></div>
+      <p class="text-sm font-semibold">${w.def}</p>
+      <p class="text-xs italic bg-indigo-50/70 dark:bg-slate-800 p-3 rounded-2xl">${hl(w)}</p><p class="text-xs font-bold text-amber-700 dark:text-amber-300"><i class="fa-solid fa-lightbulb"></i> ${w.tip}</p>
+      <div class="flex flex-wrap gap-1 items-center"><i class="fa-solid fa-layer-group text-emerald-500 text-xs"></i>${chips(w.syn,SYN)}</div>
+      <div class="flex flex-wrap gap-1 items-center"><i class="fa-solid fa-arrows-left-right text-rose-500 text-xs"></i>${chips(w.ant,ANT)}</div>
+    </div>`}).join(''):'<p class="col-span-full text-center text-sm text-slate-500 py-10">No matching words.</p>';
+}
+function tS(id){toggle(S.star,id);persist();renderDash()}
+function tM(id){toggle(S.mast,id);persist();renderDash()}
+
+/* ---------- flashcards ---------- */
+let flipped=false;
+function fcLoad(i){
+  S.fc=(i+W.length)%W.length;const w=W[S.fc];flipped=false;
+  $('fc-front').classList.remove('hidden');$('fc-back').classList.add('hidden');
+  $('fc-count').textContent=`#${w.id} · Card ${S.fc+1} of ${W.length}`;
+  $('fc-front').innerHTML=`<span class="chip bg-indigo-50 text-indigo-700 border-indigo-200 uppercase">${w.pos}</span>
+    <h3 class="text-4xl font-extrabold capitalize">${w.word}</h3>
+    <button onclick="event.stopPropagation();speak('${w.word}')" class="btn2"><i class="fa-solid fa-volume-high"></i> Pronounce</button>`;
+  $('fc-back').innerHTML=`<div class="flex justify-between items-center"><h4 class="text-2xl font-extrabold capitalize text-indigo-600">${w.word} <span class="text-xs italic text-slate-400">(${w.pos})</span></h4><button onclick="event.stopPropagation();speak('${w.word}')" class="btn2"><i class="fa-solid fa-volume-high"></i></button></div>
+    <p class="font-bold">${w.def}</p><p class="italic text-xs bg-indigo-50/70 dark:bg-slate-800 p-3 rounded-2xl">${hl(w)}</p><p class="text-xs font-bold text-amber-700 dark:text-amber-300"><i class="fa-solid fa-lightbulb"></i> ${w.tip}</p>
+    <div class="flex flex-wrap gap-1">${chips(w.syn,SYN)}</div><div class="flex flex-wrap gap-1">${chips(w.ant,ANT)}</div>`;
+  const m=S.mast.includes(w.id);
+  $('fc-mast').innerHTML=m?'<i class="fa-solid fa-circle-check text-emerald-500"></i> Mastered':'<i class="fa-regular fa-circle-check"></i> Mark Mastered';
+  $('fc-star').firstElementChild.style.color=S.star.includes(w.id)?'#fbbf24':'';
+}
+function fcFlip(){flipped=!flipped;$('fc-front').classList.toggle('hidden',flipped);$('fc-back').classList.toggle('hidden',!flipped)}
+const fcMove=d=>fcLoad(S.fc+d), fcShuffle=()=>fcLoad(Math.floor(Math.random()*W.length));
+function fcStar(){toggle(S.star,W[S.fc].id);persist();fcLoad(S.fc)}
+function fcMast(){toggle(S.mast,W[S.fc].id);persist();fcLoad(S.fc)}
+
+/* ---------- quizzes (definition + CCQ) ---------- */
+let Q={mode:'def'};
+function resetQuiz(){['q-run','q-end'].forEach(x=>$(x).classList.add('hidden'));$('q-setup').classList.remove('hidden')}
+function startQuiz(mode){
+  Q={mode,i:0,score:0,streak:0,correct:0,done:false,
+     qs:shuffle(W).slice(0,10).map(t=>({t,isDef:Math.random()>.5,opts:shuffle([t,...shuffle(W.filter(v=>v!==t)).slice(0,3)])}))};
+  $('q-setup').classList.add('hidden');$('q-end').classList.add('hidden');$('q-run').classList.remove('hidden');renderQ();
+}
+function renderQ(){
+  const q=Q.qs[Q.i];Q.done=false;
+  $('q-prog').textContent=`Question ${Q.i+1} of 10`;$('q-streak').textContent=`Streak: ${Q.streak}`;$('q-score').textContent=`${Q.score} pts`;
+  $('q-bar').style.width=(Q.i/10*100)+'%';$('q-fb').textContent='';
+  const nb=$('q-next');nb.disabled=true;nb.classList.add('opacity-40');
+  const word=q.t.word;
+  if(Q.mode==='ccq'){
+    $('q-type').textContent='CCQ Concept Check';
+    $('q-prompt').innerHTML='<div class="space-y-1.5 bg-purple-50 dark:bg-purple-950/30 p-3 rounded-2xl text-sm">'+q.t.ccq.map((c,i)=>`<div><b class="text-purple-600">${i+1}.</b> ${c}</div>`).join('')+'</div><p class="mt-3 text-sm">Which vocabulary word matches all the concept checks?</p>';
+  }else if(q.isDef){
+    $('q-type').textContent='Word to Definition';
+    $('q-prompt').innerHTML=`What is the definition of <span class="text-indigo-600 capitalize font-extrabold">${word}</span>?`;
+  }else{
+    $('q-type').textContent='Definition to Word';
+    $('q-prompt').innerHTML=`Which word matches: <i class="font-normal">"${q.t.def}"</i>`;
+  }
+  const asDef=Q.mode==='def'&&q.isDef;
+  $('q-opts').innerHTML=q.opts.map(o=>`<button class="opt" data-id="${o.id}" onclick="answer(${o.id},this)"><span class="${asDef?'text-xs':'capitalize font-bold'}">${asDef?o.def:o.word}</span></button>`).join('');
+}
+function answer(id,btn){
+  if(Q.done)return;Q.done=true;
+  const q=Q.qs[Q.i],ok=id===q.t.id,asDef=Q.mode==='def'&&q.isDef;
+  if(ok){chime();Q.score+=100+Q.streak*10;Q.streak++;Q.correct++;$('q-fb').innerHTML='<span class="text-emerald-600"><i class="fa-solid fa-circle-check"></i> Correct!</span>'}
+  else{buzz();Q.streak=0;$('q-fb').innerHTML=`<span class="text-rose-600"><i class="fa-solid fa-circle-xmark"></i> Answer: <b class="capitalize">${asDef?q.t.def:q.t.word}</b></span>`}
+  document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;
+    if(+b.dataset.id===q.t.id)b.classList.add('!bg-emerald-100','!border-emerald-500','dark:!bg-emerald-950');
+    else if(b===btn)b.classList.add('!bg-rose-100','!border-rose-500','dark:!bg-rose-950')});
+  $('q-score').textContent=`${Q.score} pts`;$('q-streak').textContent=`Streak: ${Q.streak}`;
+  const nb=$('q-next');nb.disabled=false;nb.classList.remove('opacity-40');
+}
+function nextQ(){
+  if(++Q.i<10)return renderQ();
+  $('q-run').classList.add('hidden');$('q-end').classList.remove('hidden');
+  const pct=Q.correct*10;$('q-pct').textContent=pct+'%';
+  $('q-sum').textContent=`${Q.correct} correct · ${10-Q.correct} incorrect · ${Q.score} pts (${Q.mode==='ccq'?'CCQ':'Definition'} quiz)`;
+  if(!S.best||pct>=S.best.pct){S.best={pct,mode:Q.mode,date:new Date().toLocaleDateString()};save('best',S.best)}
+  if(pct>=80)chime();
+}
+
+/* ---------- PRACTICE QUIZ (Understanding + Story/Essay) ---------- */
+let PQ={};
+function startPQuiz(){
+  const pool=shuffle(W).slice(0,10);
+  const others=w=>shuffle(W.filter(x=>x.id!==w.id));
+  const mcq=shuffle(pool).slice(0,3).map((w,i)=>({
+    id:'mcq'+i,w,
+    q:`Which word best matches this definition: <i>"${w.def}"</i>`,
+    a:w.word,
+    o:shuffle([w.word,...others(w).slice(0,3).map(x=>x.word)])
+  }));
+  const matchWords=shuffle(pool).slice(0,4);
+  const match={
+    bank:shuffle(matchWords.map(w=>w.word)),
+    items:matchWords.map((w,i)=>({id:'mat'+i,w,q:w.def,a:w.word}))
+  };
+  const syn=shuffle(pool).slice(0,3).map((w,i)=>{
+    const correct=w.syn[0];
+    const distractors=others(w).slice(0,3).map(x=>x.syn[0]);
+    return {id:'syn'+i,w,q:`Choose the best <b>synonym</b> for <span class="text-indigo-600 dark:text-indigo-400 font-extrabold">${w.word}</span>:`,a:correct,o:shuffle([correct,...distractors])};
+  });
+  const ant=shuffle(pool).slice(0,3).map((w,i)=>{
+    const correct=w.ant[0];
+    const distractors=others(w).slice(0,3).map(x=>x.ant[0]);
+    return {id:'ant'+i,w,q:`Choose the best <b>antonym</b> for <span class="text-indigo-600 dark:text-indigo-400 font-extrabold">${w.word}</span>:`,a:correct,o:shuffle([correct,...distractors])};
+  });
+  const rep=shuffle(pool).slice(0,3).map((w,i)=>{
+    const cleanDef=w.def.replace(/^\([vn]\.\)\s*/i,'').replace(/\.$/,'').toLowerCase();
+    return {id:'rep'+i,w,q:`Which Unit 7 word could replace <u>${cleanDef}</u>?`,a:w.word,o:shuffle([w.word,...others(w).slice(0,3).map(x=>x.word)])};
+  });
+  PQ={pool,mcq,match,syn,ant,rep,ans:{},story:''};
+  $('pq-setup').classList.add('hidden');
+  $('pq-res').classList.add('hidden');
+  $('pq-run').classList.remove('hidden');
+  renderPQuiz();
+  window.scrollTo(0,0);
+}
+function pqSet(id,val){
+  PQ.ans[id]=val;
+  const total=16;
+  const count=Object.keys(PQ.ans).filter(k=>PQ.ans[k]).length;
+  $('pq-prog').textContent=`Objective Answered: ${count} / ${total}`;
+}
+function pqStoryUpd(){
+  const txt=$('pq-story').value;
+  PQ.story=txt;
+  const words=txt.trim()?txt.trim().split(/\s+/).length:0;
+  const used=PQ.pool.filter(w=>new RegExp('\\b'+w.word+'\\w*','i').test(txt)).map(w=>w.word);
+  $('pq-wc').textContent=`${words} word${words===1?'':'s'} · ${used.length} / 5 required target words used`;
+  $('pq-wc').className='text-xs font-bold '+(used.length>=5?'text-emerald-600':'text-slate-500');
+  PQ.pool.forEach(w=>{
+    const el=$('pq-chip-'+w.word);
+    if(el)el.className='chip '+(used.includes(w.word)?'bg-emerald-100 text-emerald-800 border-emerald-400 dark:bg-emerald-950 dark:text-emerald-300':'bg-slate-100 text-slate-600 border-slate-300 dark:bg-slate-800 dark:text-slate-300');
+  });
+}
+function renderPQuiz(){
+  const renderMcqBlock=(title,sub,arr)=>arr.map((it,idx)=>`
+    <div class="card !p-4 space-y-2.5">
+      <div class="text-sm font-bold">${idx+1}. ${it.q}</div>
+      <div class="grid sm:grid-cols-2 gap-2">
+        ${it.o.map((opt,j)=>`<label class="opt flex items-center gap-2 cursor-pointer !p-2.5">
+          <input type="radio" name="${it.id}" value="${opt}" onchange="pqSet('${it.id}',this.value)">
+          <span class="text-xs text-slate-400 font-extrabold">${'ABCD'[j]}.</span>
+          <span class="font-bold text-sm">${opt}</span>
+        </label>`).join('')}
+      </div>
+    </div>`).join('');
+
+  $('pq-run').innerHTML=`
+    <div class="card !p-3 sticky top-[104px] z-30 flex flex-wrap justify-between items-center gap-2 text-xs font-bold">
+      <span class="text-purple-600 dark:text-purple-400"><i class="fa-solid fa-sparkles"></i> 10-Word Practice Quiz</span>
+      <span id="pq-prog" class="text-indigo-600">Objective Answered: 0 / 16</span>
+      <button class="btn2 !py-1 !px-3" onclick="startPQuiz()"><i class="fa-solid fa-rotate"></i> New 10 Words</button>
+    </div>
+
+    <div class="space-y-3">
+      <div class="rounded-2xl bg-indigo-600 text-white px-4 py-2.5"><div class="font-extrabold text-sm">Part 1: Multiple Choice</div><div class="text-[11px] text-indigo-100">Choose the word that fits each definition.</div></div>
+      ${renderMcqBlock('','',PQ.mcq)}
+    </div>
+
+    <div class="space-y-3">
+      <div class="rounded-2xl bg-indigo-600 text-white px-4 py-2.5"><div class="font-extrabold text-sm">Part 2: Matching</div><div class="text-[11px] text-indigo-100">Match each definition to the correct word from the word bank.</div></div>
+      <div class="card !p-3 text-xs"><b>Word Bank:</b> ${PQ.match.bank.join(' &middot; ')}</div>
+      ${PQ.match.items.map((it,idx)=>`
+        <div class="card !p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-sm font-semibold">${idx+1}. ${it.q}</div>
+          <select onchange="pqSet('${it.id}',this.value)" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold">
+            <option value="">Select word...</option>
+            ${PQ.match.bank.map(b=>`<option value="${b}">${b}</option>`).join('')}
+          </select>
+        </div>`).join('')}
+    </div>
+
+    <div class="space-y-3">
+      <div class="rounded-2xl bg-indigo-600 text-white px-4 py-2.5"><div class="font-extrabold text-sm">Part 3: Choose Synonyms</div><div class="text-[11px] text-indigo-100">Select the word closest in meaning to the target word.</div></div>
+      ${renderMcqBlock('','',PQ.syn)}
+    </div>
+
+    <div class="space-y-3">
+      <div class="rounded-2xl bg-indigo-600 text-white px-4 py-2.5"><div class="font-extrabold text-sm">Part 4: Choose Antonyms</div><div class="text-[11px] text-indigo-100">Select the word opposite in meaning to the target word.</div></div>
+      ${renderMcqBlock('','',PQ.ant)}
+    </div>
+
+    <div class="space-y-3">
+      <div class="rounded-2xl bg-indigo-600 text-white px-4 py-2.5"><div class="font-extrabold text-sm">Part 5: Replace the Word</div><div class="text-[11px] text-indigo-100">Choose the unit word that can replace the underlined meaning.</div></div>
+      ${renderMcqBlock('','',PQ.rep)}
+    </div>
+
+    <div class="space-y-3">
+      <div class="rounded-2xl bg-purple-600 text-white px-4 py-2.5"><div class="font-extrabold text-sm">Part 6: Short Story or Essay</div><div class="text-[11px] text-purple-100">Write a short story or essay using <b>any 5 of the 10 words</b> below in context.</div></div>
+      <div class="card !p-4 space-y-3">
+        <div class="text-xs font-bold text-slate-500">Your 10 Quiz Words (chips turn green as you use them):</div>
+        <div class="flex flex-wrap gap-1.5">${PQ.pool.map(w=>`<span id="pq-chip-${w.word}" class="chip bg-slate-100 text-slate-600 border-slate-300 dark:bg-slate-800 dark:text-slate-300">${w.word}</span>`).join('')}</div>
+        <textarea id="pq-story" rows="6" oninput="pqStoryUpd()" placeholder="Write your short story or essay here using at least 5 of the 10 words above..." class="w-full p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm leading-relaxed"></textarea>
+        <div id="pq-wc" class="text-xs font-bold text-slate-500">0 words &middot; 0 / 5 required target words used</div>
+      </div>
+    </div>
+
+    <div class="card text-center space-y-2">
+      <button class="btn !py-3 !px-8 !bg-purple-600 hover:!bg-purple-700" onclick="gradePQuiz()"><i class="fa-solid fa-check-double"></i> Check Practice Quiz</button>
+    </div>`;
+}
+function gradePQuiz(){
+  const allObj=[...PQ.mcq,...PQ.match.items,...PQ.syn,...PQ.ant,...PQ.rep];
+  let score=0;
+  const rows=allObj.map(it=>{
+    const mine=PQ.ans[it.id]||'(no answer)';
+    const ok=mine===it.a;
+    if(ok)score++;
+    return `<div class="rounded-2xl border-l-4 ${ok?'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/30':'border-rose-500 bg-rose-50 dark:bg-rose-950/30'} p-3 text-xs space-y-1">
+      <div class="font-bold">${it.q}</div>
+      <div>Your answer: <b>${mine}</b> ${ok?'<i class="fa-solid fa-circle-check text-emerald-600"></i>':'<i class="fa-solid fa-circle-xmark text-rose-600"></i>'}</div>
+      ${ok?'':`<div>Correct answer: <b class="text-emerald-700 dark:text-emerald-400">${it.a}</b></div>`}
+    </div>`;
+  }).join('');
+
+  const story=PQ.story.trim();
+  const used=PQ.pool.filter(w=>new RegExp('\\b'+w.word+'\\w*','i').test(story)).map(w=>w.word);
+  const wordCount=story?story.split(/\s+/).length:0;
+  const writingPts=Math.min(5,used.length);
+  const total=score+writingPts;
+  const maxTotal=allObj.length+5;
+  const pct=Math.round(total/maxTotal*100);
+  if(pct>=75)chime();else buzz();
+
+  let highlightedStory=story.replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+  used.forEach(w=>{highlightedStory=highlightedStory.replace(new RegExp('\\b('+w+'\\w*)','gi'),'<span class="hl">$1</span>')});
+
+  $('pq-run').classList.add('hidden');
+  $('pq-res').classList.remove('hidden');
+  $('pq-res').innerHTML=`
+    <div class="card text-center space-y-3">
+      <i class="fa-solid fa-award text-4xl text-purple-500"></i>
+      <h2 class="text-2xl font-extrabold">Practice Quiz Results</h2>
+      <div class="text-5xl font-extrabold text-purple-600 hd">${total} / ${maxTotal} (${pct}%)</div>
+      <p class="text-sm text-slate-500">Objective Sections: <b>${score} / ${allObj.length}</b> &middot; Story/Essay Target Words: <b>${writingPts} / 5</b> (${wordCount} words written)</p>
+      <div class="flex gap-2 justify-center flex-wrap">
+        <button class="btn !bg-purple-600" onclick="startPQuiz()">Try Another Set of 10 Words</button>
+        <button class="btn2" onclick="$('pq-res').classList.add('hidden');$('pq-run').classList.remove('hidden')">Edit Answers</button>
+      </div>
+    </div>
+    <div class="card space-y-2">
+      <h3 class="font-extrabold">Part 6: Your Story / Essay Review</h3>
+      <p class="text-xs text-slate-500">Detected target words (${used.length}/5 required): <b>${used.length?used.join(', '):'None detected'}</b></p>
+      <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 text-sm whitespace-pre-wrap leading-relaxed">${highlightedStory||'<span class="italic text-slate-400">(No story or essay written)</span>'}</div>
+    </div>
+    <div class="card space-y-2">
+      <h3 class="font-extrabold">Parts 1–5: Answer Key &amp; Review</h3>
+      ${rows}
+    </div>`;
+  window.scrollTo(0,0);
+}
+
+/* ---------- unscramble ---------- */
+let SC={};
+function scInit(){
+  const w=W[Math.floor(Math.random()*W.length)];
+  let l=shuffle(w.word.split(''));if(l.join('')===w.word)l.reverse();
+  SC={w,placed:[],bank:l.map((c,i)=>({id:i,c}))};
+  $('sc-def').textContent='"'+w.def+'"';$('sc-fb').textContent='';scDraw();
+}
+function scDraw(){
+  const tile=(i,fn,cls)=>`<button onclick="${fn}(${i})" class="w-10 h-10 rounded-xl font-extrabold text-lg shadow ${cls}">`;
+  $('sc-slots').innerHTML=SC.placed.map((x,i)=>tile(i,'scBack','bg-purple-600 text-white')+x.c.toUpperCase()+'</button>').join('');
+  $('sc-bank').innerHTML=SC.bank.map(x=>tile(x.id,'scPick','bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600')+x.c.toUpperCase()+'</button>').join('');
+}
+function scPick(id){
+  const i=SC.bank.findIndex(x=>x.id===id);if(i<0)return;
+  SC.placed.push(SC.bank.splice(i,1)[0]);scDraw();
+  if(SC.placed.length===SC.w.word.length){
+    const g=SC.placed.map(x=>x.c).join('');
+    $('sc-fb').innerHTML=g===SC.w.word?'<span class="text-emerald-600"><i class="fa-solid fa-circle-check"></i> Correct! Outstanding.</span>':'<span class="text-rose-600">Not quite. Try swapping letters.</span>';
+    g===SC.w.word?chime():buzz();
+  }else $('sc-fb').textContent='';
+}
+function scBack(i){SC.bank.push(SC.placed.splice(i,1)[0]);scDraw();$('sc-fb').textContent=''}
+function scReset(){SC.bank=SC.bank.concat(SC.placed);SC.placed=[];$('sc-fb').textContent='';scDraw()}
+
+/* ---------- progress ---------- */
+function renderProg(){
+  $('p-m').textContent=Math.round(S.mast.length/W.length*100)+'%';
+  $('p-s').textContent=S.star.length;
+  $('p-q').textContent=S.best?`${S.best.pct}% (${S.best.mode==='ccq'?'CCQ':'Def'}, ${S.best.date})`:'N/A';
+  $('p-body').innerHTML=W.map(w=>`<tr class="border-t border-slate-100 dark:border-slate-800"><td class="p-2 font-mono font-bold text-indigo-600">#${w.id}</td><td class="p-2 font-bold capitalize">${w.word}</td><td class="p-2 italic text-slate-400">${w.pos}</td><td class="p-2">${S.mast.includes(w.id)?'<span class="chip bg-emerald-100 text-emerald-700 border-emerald-300">Mastered</span>':'<span class="chip bg-slate-100 text-slate-500 border-slate-200">Learning</span>'}</td><td class="p-2">${S.star.includes(w.id)?'<i class="fa-solid fa-star text-amber-400"></i>':'<i class="fa-regular fa-star text-slate-300"></i>'}</td></tr>`).join('');
+}
+
+/* ---------- UNIT TEST ---------- */
+const GRADER_URL='https://script.google.com/macros/s/AKfycbxgbRYgdpV2h5u4PHc1Se8R2X6W0XqONT14ALaeFVPnlNDK71M3-qaFlhxCkAFlFzALpA/exec';
+const T=[{"k": "A", "t": "Sentence Completion", "ins": "Choose the word that best completes each sentence.", "type": "mcq", "items": [{"q": "After days of rain, the river began to ____ the nearby farms.", "a": "inundate", "o": ["inundate", "malign", "assimilate", "meander"]}, {"q": "The shop asked an ____ price for a simple phone case.", "a": "exorbitant", "o": ["exorbitant", "interim", "sprightly", "pensive"]}, {"q": "The police arrested a man for selling ____ tickets outside the stadium.", "a": "bogus", "o": ["bogus", "momentous", "surly", "perilous"]}, {"q": "The ____ of electricity transformed life at home.", "a": "advent", "o": ["advent", "apex", "adieu", "tirade"]}, {"q": "Crossing the old rope bridge in a storm was a ____ journey.", "a": "perilous", "o": ["perilous", "shoddy", "sprightly", "bogus"]}, {"q": "Moving to a huge ____ like Tokyo was exciting for the village boy.", "a": "metropolis", "o": ["metropolis", "vagrant", "tirade", "interim"]}]}, {"k": "B", "t": "Replace the Underlined Words", "ins": "Choose the word that could replace the underlined words.", "type": "mcq", "items": [{"q": "The <u>rude, bad-tempered</u> guard would not answer our question.", "a": "surly", "o": ["surly", "pensive", "sprightly", "bogus"]}, {"q": "The <u>lively, energetic</u> puppy raced around the garden.", "a": "sprightly", "o": ["sprightly", "surly", "shoddy", "interim"]}, {"q": "The signing of the treaty was a <u>very important</u> event.", "a": "momentous", "o": ["momentous", "exorbitant", "perilous", "obstreperous"]}, {"q": "We like to <u>wander slowly</u> through the old market.", "a": "meander", "o": ["meander", "inundate", "malign", "assimilate"]}]}, {"k": "C", "t": "Opposites", "ins": "Choose the word closest to the OPPOSITE of the word in bold.", "type": "mcq", "items": [{"q": "Opposite of <b>safe</b>", "a": "perilous", "o": ["perilous", "pensive", "interim", "sprightly"]}, {"q": "Opposite of <b>well-made</b>", "a": "shoddy", "o": ["shoddy", "surly", "momentous", "bogus"]}, {"q": "Opposite of <b>obedient</b>", "a": "obstreperous", "o": ["obstreperous", "pensive", "exorbitant", "vagrant"]}]}, {"k": "D", "t": "True or False: Is the Word Used Correctly?", "ins": "Is the underlined word used correctly?", "type": "tf", "items": [{"q": "She sat in a <u>pensive</u> mood, thinking about her future.", "a": true}, {"q": "We reached the <u>apex</u> when we arrived at the bottom of the valley.", "a": false}, {"q": "The <u>interim</u> head teacher will serve until a permanent one is chosen.", "a": true}]}, {"k": "E", "t": "Odd One Out", "ins": "Choose the word that does NOT belong with the others.", "type": "mcq", "items": [{"q": "Which word does NOT belong?", "a": "sprightly", "o": ["sprightly", "surly", "obstreperous", "tirade"]}, {"q": "Which word does NOT belong?", "a": "momentous", "o": ["momentous", "bogus", "shoddy", "malign"]}]}, {"k": "F", "t": "Analogies", "ins": "Complete the relationship in the second pair.", "type": "mcq", "items": [{"q": "<b>hello</b> is to <b>adieu</b> as <b>departure</b> is to ____", "a": "advent", "o": ["advent", "apex", "interim", "tirade"]}, {"q": "<b>praise</b> is to <b>malign</b> as <b>reject</b> is to ____", "a": "assimilate", "o": ["assimilate", "inundate", "meander", "adieu"]}]}, {"k": "G", "t": "Fix the Misused Word", "ins": "The word in bold is wrong. Choose the word that should replace it.", "type": "mcq", "items": [{"q": "The angry customer delivered a long <b>adieu</b> about the poor service.", "a": "tirade", "o": ["tirade", "advent", "apex", "interim"]}, {"q": "The homeless <b>metropolis</b> slept in a different doorway each night.", "a": "vagrant", "o": ["vagrant", "tirade", "advent", "apex"]}]}, {"k": "H", "t": "Matching", "ins": "Match each definition to a word from the bank.", "type": "sel", "items": [{"q": "The highest point", "a": "apex"}, {"q": "A farewell", "a": "adieu"}, {"q": "To say harmful things about someone", "a": "malign"}, {"q": "To flood or overwhelm", "a": "inundate"}], "bank": ["apex", "adieu", "malign", "inundate"]}, {"k": "I", "t": "Three-Word Paragraphs", "ins": "Write 3 to 5 sentences using ALL THREE words. Marked by your teacher (5 marks each).", "type": "para", "items": [{"p": "Write about a risky journey.", "w": ["perilous", "meander", "sprightly"], "m": 5}, {"p": "Write about an unhappy customer.", "w": ["shoddy", "exorbitant", "tirade"], "m": 5}]}, {"k": "J", "t": "Write Your Own Sentences", "ins": "Write one sentence for each word (2 marks each).", "type": "para", "items": [{"p": "Write one sentence using this word.", "w": ["momentous"], "m": 2}, {"p": "Write one sentence using this word.", "w": ["pensive"], "m": 2}]}];
+const AUTO=T.filter(s=>s.type!=='para').reduce((n,s)=>n+s.items.length,0);
+const PK=T.filter(s=>s.type==='para').map(s=>s.k).join(' and ');
+const PARA=T.filter(s=>s.type==='para').reduce((n,s)=>n+s.items.reduce((m,i)=>m+i.m,0),0);
+$('t-structh').textContent=`Test structure (${AUTO} auto-marked + ${PARA} teacher-marked = ${AUTO+PARA} marks):`;
+$('t-structb').innerHTML=T.map(s=>`<div>${s.k}. ${s.t} (${s.items.length})</div>`).join('');
+let TS={ans:{}};
+let testLock=false;
+function setLock(b){testLock=b;save('lock',b);document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.v!=='test')t.classList.toggle('hidden',b)})}
+window.addEventListener('beforeunload',e=>{if(testLock){e.preventDefault();e.returnValue=''}});
+const blank='<span class="inline-block w-16 border-b-2 border-slate-400 align-baseline"></span>';
+const qHtml=q=>q.replace('____',blank);
+const cl=s=>String(s).replace(/<u>(.*?)<\/u>/g,'[$1]').replace(/<[^>]+>/g,'').replace(/[^\x00-\xFF]/g,'?');
+const fmtDate=d=>d.toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'});
+
+function executeStartTest(){
+  const name=$('t-name').value.trim(),cls=$('t-class').value.trim();
+  setLock(true);$('t-note').classList.add('hidden');
+  TS={name,cls,start:new Date(),ans:{},done:false};
+  T.forEach(s=>{if(s.type==='mcq')s.items.forEach(it=>it.sh=shuffle(it.o));if(s.type==='sel')s.sh=shuffle(s.bank)});
+  $('t-setup').classList.add('hidden');$('t-res').classList.add('hidden');$('t-run').classList.remove('hidden');
+  renderTest();window.scrollTo(0,0);
+}
+function renderTest(){
+  let n=0;
+  const parts=T.map(s=>{
+    const head=`<div class="rounded-2xl bg-indigo-600 text-white px-4 py-2.5"><div class="font-extrabold text-sm">Part ${s.k}: ${s.t}</div><div class="text-[11px] text-indigo-100">${s.ins}</div></div>`;
+    const qs=s.items.map((it,i)=>{
+      const key=s.k+(i+1);n++;
+      if(s.type==='para'){
+        return `<div class="card !p-4 space-y-2"><div class="text-sm font-bold">${n}. ${it.p} <span class="text-[11px] text-slate-400">(${it.m} marks)</span></div>
+          <div class="flex flex-wrap gap-1" id="chips-${key}">${it.w.map(w=>`<span data-w="${w}" class="chip bg-slate-100 text-slate-500 border-slate-200 dark:bg-slate-800">${w}</span>`).join('')}</div>
+          <textarea id="ta-${key}" rows="${it.w.length>1?5:2}" oninput="paraUpd('${key}')" placeholder="Type your answer here..." class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
+          <div id="wc-${key}" class="text-[11px] text-slate-400">0 words</div></div>`;
+      }
+      if(s.type==='sel')return `<div class="card !p-4 flex flex-col sm:flex-row sm:items-center gap-2 justify-between"><div class="text-sm font-bold">${n}. ${it.q}</div><select onchange="setAns('${key}',this.value)" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold capitalize"><option value="">Choose...</option>${s.sh.map(o=>`<option value="${o}">${o}</option>`).join('')}</select></div>`;
+      const opts=s.type==='tf'?['True','False']:it.sh;
+      return `<div class="card !p-4 space-y-2.5"><div class="text-sm font-bold leading-relaxed">${n}. ${qHtml(it.q)}</div>
+        <div class="grid ${s.type==='tf'?'grid-cols-2':'sm:grid-cols-2'} gap-2">${opts.map((o,j)=>`<label class="opt flex items-center gap-2 cursor-pointer !p-2.5"><input type="radio" name="${key}" value="${o}" onchange="setAns('${key}',this.value)"><span class="text-xs text-slate-400 font-extrabold">${s.type==='tf'?'':'ABCD'[j]+'.'}</span><span class="font-bold text-sm">${o}</span></label>`).join('')}</div></div>`;
+    }).join('');
+    const extra=s.bank?`<div class="card !p-4 text-sm leading-relaxed">${s.pre||''}<div class="${s.pre?'mt-2 ':''}text-xs"><b>Word bank:</b> ${s.sh.join(' &middot; ')}</div></div>`:'';
+    return `<div class="space-y-3">${head}${extra}${qs}</div>`;
+  }).join('');
+  $('t-run').innerHTML=`<div class="card !p-3 sticky top-[104px] z-30 flex justify-between items-center text-xs font-bold"><span><i class="fa-solid fa-user-graduate text-indigo-500"></i> ${TS.name} (${TS.cls}) &middot; <i class="fa-solid fa-lock text-amber-500"></i> Revision locked</span><span id="t-count" class="text-indigo-600">Answered 0 / ${AUTO}</span></div>${parts}
+    <div class="card text-center space-y-2"><p class="text-xs text-slate-500">Check your answers carefully. You cannot change them after submitting.</p><button class="btn !py-3 !px-8" onclick="openConfirmModal('submit')"><i class="fa-solid fa-paper-plane"></i> Submit Test</button></div>`;
+}
+function setAns(k,v){TS.ans[k]=v;$('t-count').textContent=`Answered ${Object.keys(TS.ans).length} / ${AUTO}`}
+const usedWords=(ws,t)=>ws.filter(x=>new RegExp('\\b'+x,'i').test(t));
+function paraUpd(key){
+  const t=$('ta-'+key).value.trim(),wc=t?t.split(/\s+/).length:0;
+  $('wc-'+key).textContent=wc+(wc===1?' word':' words');
+  const u=usedWords([...$('chips-'+key).children].map(c=>c.dataset.w),t);
+  [...$('chips-'+key).children].forEach(c=>c.className='chip '+(u.includes(c.dataset.w)?'bg-emerald-100 text-emerald-700 border-emerald-300':'bg-slate-100 text-slate-500 border-slate-200 dark:bg-slate-800'));
+}
+function executeSubmitTest(){
+  TS.done=true;setLock(false);TS.end=new Date();TS.res=[];TS.score=0;
+  T.forEach(s=>s.items.forEach((it,i)=>{
+    const key=s.k+(i+1);
+    if(s.type==='para'){
+      const t=$('ta-'+key).value.trim();
+      TS.res.push({k:s.k,key,type:'para',q:it.p,w:it.w,text:t,wc:t?t.split(/\s+/).length:0,used:usedWords(it.w,t),m:it.m});
+    }else{
+      const mine=TS.ans[key],correct=s.type==='tf'?(it.a?'True':'False'):it.a,ok=mine===correct;
+      if(ok)TS.score++;
+      TS.res.push({k:s.k,key,type:s.type,q:it.q,mine:mine||'(no answer)',correct,ok});
+    }
+  }));
+  TS.gs=GRADER_URL?'pending':'off';
+  renderResult();
+  if(GRADER_URL)gradeWriting();
+}
+async function gradeWriting(){
+  const items=TS.res.filter(r=>r.type==='para').map(r=>({id:r.key,prompt:r.q,words:r.w,max:r.m,text:r.text}));
+  try{
+    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),70000);
+    const resp=await fetch(GRADER_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:TS.name,cls:TS.cls,items}),signal:ctl.signal});
+    clearTimeout(to);
+    const j=await resp.json();
+    if(!j.ok)throw new Error(j.error||'grader error');
+    let tot=0,n=0;
+    j.items.forEach(g=>{const r=TS.res.find(x=>x.key===g.id);if(r){r.ai={mark:g.mark,comment:g.comment};tot+=g.mark;n++}});
+    if(!n)throw new Error('no marks returned');
+    TS.aiTotal=tot;TS.gs='done';
+  }catch(e){TS.gs='failed'}
+  renderResult(true);
+}
+function markLine(pct){
+  if(TS.gs==='pending')return `<i class="fa-solid fa-spinner fa-spin text-indigo-500"></i> Marking your writing with AI... this takes 10 to 30 seconds. The PDF button unlocks when it is done.`;
+  if(TS.gs==='done')return `${pct}% on auto-marked parts &middot; Writing (AI-marked, provisional): <b>${TS.aiTotal} / ${PARA}</b> &middot; Total: <b>${TS.score+TS.aiTotal} / ${AUTO+PARA}</b><br><span class="text-[11px] font-normal">Your teacher will confirm the writing marks.</span>`;
+  return `${pct}% on auto-marked parts &middot; Parts ${PK} (${PARA} marks) will be marked by your teacher${TS.gs==='failed'?' (automatic writing marking was unavailable)':''}`;
+}
+function renderResult(noScroll){
+  const pct=Math.round(TS.score/AUTO*100);
+  let last='';
+  const rev=TS.res.map(r=>{
+    const sec=T.find(s=>s.k===r.k);
+    const h=r.k!==last?`<div class="font-extrabold text-sm text-indigo-600 pt-3">Part ${r.k}: ${sec.t}</div>`:'';last=r.k;
+    if(r.type==='para')return h+`<div class="rounded-2xl border border-slate-200 dark:border-slate-700 p-3 text-xs space-y-1"><div class="font-bold">${r.q} <span class="text-slate-400">[${r.w.join(', ')}]</span></div><div class="italic whitespace-pre-wrap">${r.text||'(no answer)'}</div><div class="text-slate-400">${r.wc} words &middot; words used: ${r.used.length}/${r.w.length} &middot; ${r.ai?`AI mark: <b>${r.ai.mark} / ${r.m}</b></div><div class="mt-1 text-slate-600 dark:text-slate-300">${r.ai.comment}</div>`:`awaiting teacher mark (${r.m})</div>`}</div>`;
+    return h+`<div class="rounded-2xl border-l-4 ${r.ok?'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/30':'border-rose-500 bg-rose-50 dark:bg-rose-950/30'} p-3 text-xs space-y-0.5"><div class="font-bold">${qHtml(r.q)}</div><div>Your answer: <b>${r.mine}</b> ${r.ok?'<i class="fa-solid fa-circle-check text-emerald-600"></i>':'<i class="fa-solid fa-circle-xmark text-rose-600"></i>'}</div>${r.ok?'':`<div>Correct answer: <b class="text-emerald-700 dark:text-emerald-400">${r.correct}</b></div>`}</div>`;
+  }).join('');
+  $('t-run').classList.add('hidden');$('t-res').classList.remove('hidden');
+  $('t-res').innerHTML=`<div class="card text-center space-y-3">
+    <i class="fa-solid fa-trophy text-4xl text-amber-500"></i>
+    <h2 class="text-2xl font-extrabold">Test Submitted</h2>
+    <p class="text-sm text-slate-500">${TS.name} &middot; ${TS.cls} &middot; ${fmtDate(TS.end)}</p>
+    <div class="text-5xl font-extrabold text-indigo-600 hd">${TS.score} / ${AUTO}</div>
+    <p class="text-sm font-bold text-slate-500">${markLine(pct)}</p>
+    <div class="flex gap-2 justify-center flex-wrap"><button class="btn !py-3 !px-6" onclick="makePDF()" ${TS.gs==='pending'?'disabled style="opacity:.45;cursor:not-allowed"':''}><i class="fa-solid fa-file-pdf"></i> Download PDF for Google Classroom</button><button class="btn2" onclick="resetTest()">New Attempt</button></div>
+    <p class="text-[11px] text-slate-400">Download the PDF, then upload it to your Google Classroom assignment.</p></div>
+    <div class="card space-y-2"><h3 class="font-extrabold">Review Your Answers</h3>${rev}</div>`;
+  if(!noScroll){window.scrollTo(0,0);if(pct>=80)chime()}
+}
+function resetTest(){['t-run','t-res'].forEach(x=>$(x).classList.add('hidden'));$('t-setup').classList.remove('hidden');window.scrollTo(0,0)}
+
+function makePDF(){
+  if(!window.jspdf){showAlert('PDF Unavailable','The PDF library could not load. Please check your internet connection and try again.');return}
+  const d=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),PW=210,M=15,MW=PW-2*M;
+  const NV=[30,27,75],GD=[217,119,6],GR=[4,120,87],RD=[190,18,60],SL=[51,65,85],GY=[100,116,139];
+  let y=0;
+  const need=h=>{if(y+h>282){d.addPage();y=18}};
+  const para=(s,sz,st,col,ind=0)=>{d.setFont('helvetica',st);d.setFontSize(sz);d.setTextColor(...col);const lh=sz*.43;d.splitTextToSize(cl(s),MW-ind).forEach(l=>{need(lh);d.text(l,M+ind,y);y+=lh})};
+  // header
+  d.setFillColor(...NV);d.rect(0,0,PW,30,'F');d.setFillColor(...GD);d.rect(0,30,PW,1.4,'F');
+  d.setTextColor(255,255,255);d.setFont('helvetica','bold');d.setFontSize(17);d.text('Vocabulary Workshop - Level D, Unit 7',M,13);
+  d.setFont('helvetica','normal');d.setFontSize(10);d.text('Unit Test - Student Answer Sheet',M,21);
+  // student box
+  y=38;d.setDrawColor(203,213,225);d.setFillColor(248,250,252);d.roundedRect(M,y,MW,27,2,2,'FD');
+  const fld=(lab,val,x,yy)=>{d.setFont('helvetica','bold');d.setFontSize(7.5);d.setTextColor(...GY);d.text(lab.toUpperCase(),x,yy);d.setFont('helvetica','bold');d.setFontSize(11);d.setTextColor(...NV);d.text(cl(val),x,yy+5.5)};
+  fld('Student Name',TS.name,M+5,y+7);fld('Class / Section',TS.cls,M+5+MW/2,y+7);
+  fld('Date',fmtDate(TS.end),M+5,y+18);fld('Submitted at',TS.end.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'  (started '+TS.start.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+')',M+5+MW/2,y+18);
+  y+=33;
+  // score
+  const pct=Math.round(TS.score/AUTO*100);
+  d.setFillColor(238,242,255);d.setDrawColor(165,180,252);d.roundedRect(M,y,MW,16,2,2,'FD');
+  d.setFont('helvetica','bold');d.setFontSize(12);d.setTextColor(...NV);d.text(`Auto-marked score: ${TS.score} / ${AUTO}  (${pct}%)`,M+5,y+7);
+  d.setFont('helvetica','normal');d.setFontSize(9);d.setTextColor(...SL);d.text(TS.gs==='done'?`Writing parts ${PK} (AI-marked, teacher to confirm): ${TS.aiTotal} / ${PARA}   |   Total: ${TS.score+TS.aiTotal} / ${AUTO+PARA}`:`Parts ${PK} (paragraphs and sentences): ____ / ${PARA}  - to be marked by teacher`,M+5,y+13);
+  y+=24;
+  // sections
+  let last='',num=0;
+  TS.res.forEach(r=>{
+    num++;
+    if(r.k!==last){
+      last=r.k;const sec=T.find(s=>s.k===r.k);need(22);
+      d.setFillColor(...NV);d.rect(M,y,MW,7.5,'F');d.setFont('helvetica','bold');d.setFontSize(10.5);d.setTextColor(255,255,255);d.text(`Part ${r.k}: ${sec.t}`,M+3,y+5.2);y+=10.5;
+      para(sec.ins,8.5,'italic',GY);y+=1.5;if(sec.pre){para(sec.pre,9,'normal',SL);y+=1}if(sec.bank){para('Word bank: '+sec.bank.join(', '),8.5,'bold',GY);y+=1.5}
+    }
+    need(16);
+    if(r.type==='para'){
+      para(`${num}. ${r.q}`,9.5,'bold',SL);
+      para('Words to use: '+r.w.join(', '),9,'normal',GY,4);
+      para(r.text||'(no answer)',10,'normal',[15,23,42],4);
+      para(`Word count: ${r.wc}  |  Words detected: ${r.used.length}/${r.w.length}${r.used.length?' ('+r.used.join(', ')+')':''}  |  Teacher confirmed: ____ / ${r.m}`,8.5,'normal',GY,4);
+      if(r.ai)para(`AI mark: ${r.ai.mark} / ${r.m}  -  ${r.ai.comment}`,8.5,'bold',[67,56,202],4);
+    }else{
+      para(`${num}. ${r.q}`,9.5,'bold',SL);
+      para('Your answer: '+r.mine+(r.ok?'   [Correct]':'   [Incorrect]'),9.5,'normal',r.ok?GR:RD,4);
+      if(!r.ok)para('Correct answer: '+r.correct,9.5,'normal',GR,4);
+    }
+    y+=3;
+  });
+  // teacher comments
+  need(40);y+=3;d.setDrawColor(...GD);d.setLineWidth(.6);d.line(M,y,M+MW,y);y+=6;
+  para('Teacher comments',10.5,'bold',NV);y+=2;
+  d.setDrawColor(203,213,225);d.setLineWidth(.2);
+  for(let i=0;i<3;i++){need(8);d.line(M,y+5,M+MW,y+5);y+=8}
+  // footer
+  const pg=d.getNumberOfPages();
+  for(let i=1;i<=pg;i++){d.setPage(i);d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(...GY);
+    d.text(cl(`${TS.name} | ${TS.cls} | Level D Unit 7 Vocabulary Test`),M,291);d.text(`Page ${i} of ${pg}`,PW-M,291,{align:'right'})}
+  const safe=s=>cl(s).replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'');
+  d.save(`${safe(TS.name)}_${safe(TS.cls)}_Unit7_Vocabulary_Test.pdf`);
+}
+
+function party(){for(let i=0;i<60;i++){const e=document.createElement('i');e.className='fall';e.style.cssText=`left:${Math.random()*100}vw;background:${['#d9a72f','#24467f','#10b981','#f43f5e'][i%4]};animation-delay:${Math.random()*.6}s`;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}}
+let MM={};
+function mmStart(){MM={moves:0,done:[],open:[],c:shuffle(shuffle(W).slice(0,6).flatMap(w=>[{id:w.id,t:w.word},{id:w.id,t:'= '+w.syn[0]}]))};mmDraw()}
+function mmDraw(){$('mm-info').textContent=MM.done.length===6?`Board cleared in ${MM.moves} moves!`:`Moves: ${MM.moves} · Pairs: ${MM.done.length}/6`;
+  $('mm').innerHTML=MM.c.map((c,i)=>`<button class="tile ${MM.done.includes(c.id)?'!bg-emerald-200 dark:!bg-emerald-900':MM.open.includes(i)?'!bg-amber-200 dark:!bg-amber-800':''}" onclick="mmPick(${i})">${c.t}</button>`).join('')}
+function mmPick(i){const c=MM.c[i];if(MM.open.length>1||MM.open.includes(i)||MM.done.includes(c.id))return;MM.open.push(i);
+  if(MM.open.length===2){MM.moves++;if(MM.c[MM.open[0]].id===c.id){MM.done.push(c.id);MM.open=[];chime();if(MM.done.length===6)party()}else{buzz();const g=MM;setTimeout(()=>{g.open=[];if(g===MM)mmDraw()},700)}}mmDraw()}
+let BZ={},bzT;
+function bzStart(){clearInterval(bzT);BZ={t:60,p:0,run:0,best:load('blitz',0)};bzNext();bzInfo();bzT=setInterval(()=>{BZ.t--;bzInfo();if(BZ.t<=0||testLock)bzEnd()},1000)}
+function bzInfo(){$('bz-info').textContent=`Time: ${BZ.t}s · Points: ${BZ.p} · Streak: ${BZ.run} · Best: ${BZ.best}`}
+function bzNext(){const w=shuffle(W)[0];BZ.w=w;$('bz-q').textContent=w.def;$('bz-o').innerHTML=shuffle([w,...shuffle(W.filter(x=>x!==w)).slice(0,3)]).map(o=>`<button class="opt" onclick="bzPick(${o.id})">${o.word}</button>`).join('')}
+function bzPick(id){if(id===BZ.w.id){BZ.run++;BZ.p+=BZ.run>=3?2:1;chime()}else{BZ.run=0;buzz()}bzInfo();bzNext()}
+function bzEnd(){clearInterval(bzT);$('bz-o').innerHTML='';$('bz-q').textContent=`Time! You scored ${BZ.p} points.`;if(BZ.p>BZ.best){BZ.best=BZ.p;save('blitz',BZ.p);party()}bzInfo()}
+
+applyDark();stats();renderDash();
+if(load('lock',false)){setLock(true);show('test');$('t-note').classList.remove('hidden')}
+</script>
+</body>
+</html>
